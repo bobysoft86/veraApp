@@ -16,10 +16,12 @@ ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
-COPY --from=builder /app/dist/standalone ./
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules/vinext ./node_modules/vinext
+COPY docker-server.mjs ./server.mjs
 
 EXPOSE 3000
 
 USER node
 
-CMD ["node", "server.js"]
+CMD ["node", "server.mjs"]
